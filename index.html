@@ -576,56 +576,65 @@ for (let i = 0; i < 28; i++) {
   particleContainer.appendChild(p);
 }
 
-// Search parameters mapped to each mood for live public APIs
+// Mood search terms for APIs
 const MOOD_CONFIG = {
   melancholic: {
     label: "🌧️ Melancholic",
     songTerms: ["sad piano", "melancholy indie", "rain acoustic", "heartbreak ballad", "slowcore"],
-    movieTerms: ["drama romance", "tragedy", "loneliness", "grief", "tearjerker"],
-    animeGenre: "8" // Drama (MyAnimeList Genre ID)
+    movieTerms: ["love", "rain", "goodbye", "winter", "blue", "eternal"],
+    animeGenre: "8" // Drama
   },
   forlorn: {
     label: "🌑 Dark & Forlorn",
     songTerms: ["dark ambient", "gothic rock", "darkwave", "doom metal", "post punk"],
-    movieTerms: ["gothic horror", "dark thriller", "noir", "psychological", "shadow"],
-    animeGenre: "14,40" // Horror, Psychological
+    movieTerms: ["dark", "night", "shadow", "ghost", "crow", "blood"],
+    animeGenre: "14" // Horror
   },
   nostalgic: {
     label: "🕯️ Nostalgic",
     songTerms: ["nostalgic indie", "retro synthwave", "80s classic", "childhood", "dream pop"],
-    movieTerms: ["coming of age", "nostalgia", "summer youth", "memory", "classic"],
+    movieTerms: ["summer", "yesterday", "home", "youth", "cinema", "time"],
     animeGenre: "36" // Slice of Life
   },
   ethereal: {
     label: "🦋 Ethereal & Dreamy",
     songTerms: ["shoegaze", "ambient space", "ethereal", "celestial", "chillwave"],
-    movieTerms: ["fantasy dream", "surreal", "sci fi space", "magical", "odyssey"],
-    animeGenre: "10,37" // Fantasy, Supernatural
+    movieTerms: ["star", "moon", "dream", "sky", "magic", "labyrinth"],
+    animeGenre: "10" // Fantasy
   },
   defiant: {
     label: "🗡️ Defiant & Fierce",
     songTerms: ["epic rock", "metal", "rebellion", "orchestral battle", "hard rock"],
-    movieTerms: ["action rebellion", "revenge", "war", "gladiator", "warrior"],
+    movieTerms: ["war", "king", "blade", "fury", "fire", "iron"],
     animeGenre: "1" // Action
   },
   serene: {
     label: "🌙 Midnight Calm",
     songTerms: ["lofi sleep", "classical piano", "peaceful acoustic", "meditation", "nocturne"],
-    movieTerms: ["peaceful", "nature", "quiet", "journey", "zen"],
-    animeGenre: "36,10" // Slice of Life, Fantasy
+    movieTerms: ["sea", "garden", "wind", "forest", "silent", "river"],
+    animeGenre: "36" // Slice of Life
   }
 };
 
 let currentMood = null;
 let currentCategory = null;
+let lastPickedTitle = ""; // prevents pulling the exact same title twice in a row
 
-function pickRandom(arr) {
-  return arr[Math.floor(Math.random() * arr.length)];
+function pickRandomAvoidRepeat(arr, titleExtractor) {
+  if (!arr || arr.length === 0) return null;
+  if (arr.length === 1) return arr[0];
+  let item = arr[Math.floor(Math.random() * arr.length)];
+  if (titleExtractor(item) === lastPickedTitle) {
+    item = arr[(arr.indexOf(item) + 1) % arr.length];
+  }
+  lastPickedTitle = titleExtractor(item);
+  return item;
 }
 
 function selectMood(moodKey) {
   currentMood = moodKey;
   currentCategory = null;
+  lastPickedTitle = "";
   const cfg = MOOD_CONFIG[moodKey];
 
   document.getElementById('selected-mood-badge').textContent = cfg.label;
@@ -670,7 +679,6 @@ async function summonCategory(catKey) {
 
   try {
     if (catKey === 'quotes') {
-      // Fetches a random quote from DummyJSON's live database
       const randomId = Math.floor(Math.random() * 1400) + 1;
       const res = await fetch(`https://dummyjson.com/quotes/${randomId}`);
       const data = await res.json();
@@ -683,13 +691,12 @@ async function summonCategory(catKey) {
       });
 
     } else if (catKey === 'songs') {
-      // Fetches random song + high-res cover art from iTunes Search API
-      const term = encodeURIComponent(pickRandom(cfg.songTerms));
-      const res = await fetch(`https://itunes.apple.com/search?term=${term}&media=music&entity=song&limit=35`);
+      const term = encodeURIComponent(cfg.songTerms[Math.floor(Math.random() * cfg.songTerms.length)]);
+      const res = await fetch(`https://itunes.apple.com/search?term=${term}&media=music&entity=song&limit=40`);
       const data = await res.json();
-      const track = pickRandom(data.results);
+      const track = pickRandomAvoidRepeat(data.results, t => t.trackName);
 
-      // Upgrade 100x100 thumbnail to crisp 600x600 cover art
+      if (!track) throw new Error("No track found");
       const highResArt = track.artworkUrl100.replace('100x100bb', '600x600bb');
 
       renderSingleResult({
@@ -701,12 +708,16 @@ async function summonCategory(catKey) {
       });
 
     } else if (catKey === 'movies') {
-      // Fetches random movie + poster from iTunes Movie API
-      const term = encodeURIComponent(pickRandom(cfg.movieTerms));
-      const res = await fetch(`https://itunes.apple.com/search?term=${term}&media=movie&limit=35`);
+      // Single clean keyword guarantees iTunes Movie API returns a full list of real movies + posters
+      const term = encodeURIComponent(cfg.movieTerms[Math.floor(Math.random() * cfg.movieTerms.length)]);
+      const res = await fetch(`https://itunes.apple.com/search?term=${term}&media=movie&entity=movie&limit=50`);
       const data = await res.json();
-      const movie = pickRandom(data.results);
 
+      // Filter to ensure items have artwork
+      const validMovies = (data.results || []).filter(m => m.artworkUrl100 && m.trackName);
+      const movie = pickRandomAvoidRepeat(validMovies, m => m.trackName);
+
+      if (!movie) throw new Error("No movie found");
       const highResPoster = movie.artworkUrl100.replace('100x100bb', '600x600bb');
       const year = movie.releaseDate ? movie.releaseDate.slice(0, 4) : '';
 
@@ -719,14 +730,20 @@ async function summonCategory(catKey) {
       });
 
     } else if (catKey === 'animeMovies' || catKey === 'series') {
-      // Fetches random Anime Movie or TV Series + official poster from Jikan (MyAnimeList)
       const animeType = catKey === 'animeMovies' ? 'movie' : 'tv';
-      const randomPage = Math.floor(Math.random() * 4) + 1;
-      const res = await fetch(`https://api.jikan.moe/v4/anime?genres=${cfg.animeGenre}&type=${animeType}&order_by=popularity&page=${randomPage}&limit=25`);
-      const data = await res.json();
-      const anime = pickRandom(data.data);
+      // Keeping page=1 or 2 with limit=25 ensures Jikan always returns 25 valid entries without empty pages
+      const page = Math.floor(Math.random() * 2) + 1;
+      const url = `https://api.jikan.moe/v4/anime?genres=${cfg.animeGenre}&type=${animeType}&order_by=score&sort=desc&sfw=true&page=${page}&limit=25`;
 
-      const posterUrl = anime.images?.jpg?.large_image_url || anime.images?.jpg?.image_url;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("Jikan rate limit");
+      const data = await res.json();
+
+      const validAnime = (data.data || []).filter(a => a.images?.jpg?.image_url);
+      const anime = pickRandomAvoidRepeat(validAnime, a => a.title_english || a.title);
+
+      if (!anime) throw new Error("No anime found");
+      const posterUrl = anime.images.jpg.large_image_url || anime.images.jpg.image_url;
       const displayTitle = anime.title_english || anime.title;
 
       renderSingleResult({
@@ -734,14 +751,14 @@ async function summonCategory(catKey) {
         image: posterUrl,
         isSquare: false,
         title: displayTitle,
-        subtitle: anime.year ? `${anime.year}` : (anime.status || '')
+        subtitle: anime.year ? `${anime.year}` : (anime.status || 'Anime')
       });
     }
 
   } catch (err) {
     box.innerHTML = `
       <div class="results-placeholder" style="color:var(--rose);">
-        The ether flickered and lost connection. Try summoning again.
+        The ether flickered (API rate-limit or network hiccup). Wait a second and summon again.
       </div>
       <br>
       <button class="reroll-btn" onclick="summonCategory('${catKey}')">✦ Summon Again</button>
