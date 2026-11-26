@@ -1,256 +1,813 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta-name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Jade's Novel Forge ✨</title>
-  <style>
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: url('https://images7.alphacoders.com/135/1350454.png') no-repeat center center fixed;
-      background-size: cover;
-      color: #f7e9b5;
-      text-shadow: 0 0 8px #ffd27f;
-      max-width: 900px;
-      margin: 40px auto;
-      padding: 30px;
-      box-shadow: 0 0 40px rgba(255, 215, 128, 0.3);
-      border-radius: 16px;
-      position: relative;
-      overflow-x: hidden;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nocturne Archive — Mood & Media Sanctuary</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --void:      #04020d;
+  --deep:      #0a0618;
+  --card:      rgba(12, 6, 28, 0.55);
+  --card2:     rgba(18, 9, 38, 0.65);
+  --border:    rgba(140, 60, 220, 0.25);
+  --border2:   rgba(180, 90, 255, 0.48);
+  --glow:      #9333ea;
+  --glow2:     #c026d3;
+  --accent:    #a855f7;
+  --rose:      #e879f9;
+  --silver:    #c4b5d4;
+  --muted:     #8b78a6;
+  --text:      #ede8f5;
+}
 
-    h1 {
-      font-size: 2.8rem;
-      text-align: center;
-      letter-spacing: 2px;
-      margin-bottom: 30px;
-      color: #ffe9a3;
-      text-shadow: 0 0 10px gold;
-    }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
 
-    .chapter-box {
-      background: rgba(20, 20, 40, 0.7);
-      border: 1px solid rgba(255, 215, 128, 0.4);
-      border-radius: 14px;
-      padding: 20px;
-      margin-bottom: 25px;
-      box-shadow: 0 0 15px rgba(255, 215, 128, 0.25);
-      position: relative;
-      text-align: center;
-    }
+body {
+  background: var(--void);
+  color: var(--text);
+  font-family: 'IM Fell English', Georgia, serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
 
-    label {
-      display: block;
-      font-weight: 600;
-      margin-top: 10px;
-      color: #ffe9a3;
-      text-align: center;
-    }
+/* ══════════════════════════════════════
+   BACKGROUND & PARTICLES
+══════════════════════════════════════ */
+.bg-fixed {
+  position: fixed; inset: 0; z-index: 0;
+  background-image: url('https://i.pinimg.com/1200x/44/09/cc/4409cc355c854053490939becb25fa69.jpg');
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
+  filter: brightness(0.28) saturate(1.4) hue-rotate(10deg);
+}
+.bg-overlay {
+  position: fixed; inset: 0; z-index: 1;
+  background:
+    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(80,20,160,0.45) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 40% at 15% 60%, rgba(140,30,200,0.2) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 35% at 85% 40%, rgba(180,50,220,0.15) 0%, transparent 55%),
+    linear-gradient(to bottom, rgba(4,2,13,0.35) 0%, rgba(4,2,13,0.92) 100%);
+}
 
-    /* UPDATED: centered + narrowed inputs */
-    input[type="text"], textarea {
-      width: 85%;
-      margin: 6px auto;
-      display: block;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 215, 128, 0.3);
-      border-radius: 8px;
-      color: #ffecc2;
-      padding: 10px 14px;
-      font-size: 1.05rem;
-      box-shadow: inset 0 0 8px rgba(255, 215, 128, 0.3);
-      text-shadow: 0 0 6px #f9c76a;
-    }
+.particles { position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.particle {
+  position: absolute;
+  width: 2px; height: 2px;
+  border-radius: 50%;
+  background: rgba(168,85,247,0.7);
+  animation: float-up linear infinite;
+}
+@keyframes float-up {
+  0%   { transform: translateY(100vh) translateX(0); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 0.6; }
+  100% { transform: translateY(-10vh) translateX(40px); opacity: 0; }
+}
 
-    textarea {
-      height: 200px;
-      resize: vertical;
-      line-height: 1.6;
-    }
+/* ══════════════════════════════════════
+   NAV
+══════════════════════════════════════ */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  padding: 14px 28px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(4,2,13,0.65);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+}
+.nav-brand {
+  font-family: 'Cinzel', serif;
+  font-size: 13px; letter-spacing: 0.22em;
+  color: var(--accent);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.nav-brand:hover { color: var(--rose); }
+.nav-status {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
 
-    .stats {
-      margin-top: 8px;
-      font-size: 0.95rem;
-      color: #ffedb3;
-      text-shadow: 0 0 6px #f9c76a;
-    }
+/* ══════════════════════════════════════
+   MAIN CONTAINER & VIEW TRANSITIONS
+══════════════════════════════════════ */
+.page {
+  position: relative; z-index: 3;
+  max-width: 960px; width: 100%;
+  margin: 0 auto;
+  padding: 40px 20px 80px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
 
-    .chapter-actions {
-      margin-top: 12px;
-      text-align: center;
-    }
+.view {
+  display: none;
+  animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.view.active {
+  display: block;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
 
-    .btn {
-      display: inline-block;
-      background: linear-gradient(90deg, #e4b95b, #ffecb3);
-      border: none;
-      color: #382d00;
-      padding: 10px 18px;
-      border-radius: 30px;
-      cursor: pointer;
-      font-weight: 700;
-      box-shadow: 0 0 10px rgba(255, 215, 128, 0.5);
-      transition: transform 0.2s ease, box-shadow 0.3s ease;
-      margin: 8px;
-    }
+/* ══════════════════════════════════════
+   HEADERS & DIVIDERS
+══════════════════════════════════════ */
+.header-block {
+  text-align: center;
+  margin-bottom: 44px;
+}
+.eyebrow {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px; letter-spacing: 0.3em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+}
+.eyebrow::before, .eyebrow::after {
+  content: '';
+  width: 45px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border2));
+}
+.eyebrow::after { background: linear-gradient(90deg, var(--border2), transparent); }
 
-    .btn:hover {
-      transform: scale(1.05);
-      box-shadow: 0 0 20px rgba(255, 230, 150, 0.8);
-    }
+.main-title {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(28px, 5.5vw, 54px);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  background: linear-gradient(175deg, #f5f0ff 0%, #d8b4fe 35%, #a855f7 65%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 35px rgba(147,51,234,0.35));
+  margin-bottom: 12px;
+}
 
-    #add-chapter {
-      display: block;
-      margin: 30px auto;
-      background: linear-gradient(90deg, #b98bff, #d9b8ff);
-      color: #1d1336;
-      font-weight: 700;
-      padding: 12px 26px;
-      border-radius: 40px;
-      box-shadow: 0 0 20px rgba(210, 180, 255, 0.6);
-    }
+.sub-prompt {
+  font-style: italic;
+  font-size: clamp(15px, 2vw, 18px);
+  color: var(--silver);
+}
 
-    footer {
-      text-align: center;
-      color: #ddd;
-      font-size: 0.9rem;
-      margin-top: 50px;
-      text-shadow: 0 0 6px #f9c76a;
-    }
+.divider {
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  margin: 22px 0;
+}
+.div-sym { font-size: 16px; color: var(--accent); animation: pulse-sym 3s ease-in-out infinite; }
+.div-line { width: 100px; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); }
+@keyframes pulse-sym {
+  0%,100% { opacity: 0.5; }
+  50%     { opacity: 1; text-shadow: 0 0 12px var(--accent); }
+}
 
-    #rain-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
+/* ══════════════════════════════════════
+   TRANSPARENT GLASS BUTTONS (MOODS)
+══════════════════════════════════════ */
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
 
-    body > *:not(#rain-canvas) {
-      position: relative;
-      z-index: 1;
-    }
-  </style>
+.glass-btn {
+  background: rgba(14, 7, 32, 0.32);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 26px 22px;
+  color: var(--text);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.glass-btn::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.18), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.glass-btn:hover {
+  background: rgba(45, 16, 85, 0.42);
+  border-color: var(--border2);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(100, 30, 200, 0.25), inset 0 0 15px rgba(168, 85, 247, 0.15);
+}
+
+.glass-btn:hover::before { opacity: 1; }
+
+.mood-icon {
+  font-size: 28px;
+  filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.5));
+}
+
+.mood-name {
+  font-family: 'Cinzel', serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.mood-desc {
+  font-size: 13px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+/* ══════════════════════════════════════
+   VIEW 2: CATEGORY SELECTION & RESULTS
+══════════════════════════════════════ */
+.top-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.back-btn {
+  background: rgba(14, 7, 32, 0.35);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 18px;
+  color: var(--silver);
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.back-btn:hover {
+  border-color: var(--accent);
+  color: var(--rose);
+  background: rgba(80, 20, 160, 0.25);
+  box-shadow: 0 0 15px rgba(147, 51, 234, 0.3);
+}
+
+.category-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.cat-btn {
+  background: rgba(14, 7, 32, 0.3);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 13px 22px;
+  color: var(--silver);
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.28s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cat-btn:hover {
+  border-color: var(--border2);
+  color: var(--text);
+  background: rgba(60, 18, 115, 0.35);
+  transform: translateY(-2px);
+}
+
+.cat-btn.active {
+  background: rgba(120, 35, 210, 0.38);
+  border-color: var(--rose);
+  color: #fff;
+  box-shadow: 0 0 22px rgba(168, 85, 247, 0.4);
+}
+
+/* ══════════════════════════════════════
+   RESULTS LIST (TITLES ONLY)
+══════════════════════════════════════ */
+.results-box {
+  background: rgba(10, 5, 24, 0.42);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px;
+  min-height: 260px;
+}
+
+.results-placeholder {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--muted);
+  font-style: italic;
+  font-size: 16px;
+}
+
+.title-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.title-item {
+  padding: 16px 22px;
+  background: rgba(18, 9, 38, 0.38);
+  border: 1px solid rgba(140, 60, 220, 0.18);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  font-family: 'Cinzel', serif;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: all 0.25s;
+}
+
+.title-item.is-quote {
+  font-family: 'IM Fell English', Georgia, serif;
+  font-style: italic;
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
+}
+
+.title-item:hover {
+  background: rgba(50, 15, 100, 0.4);
+  border-color: var(--border2);
+  transform: translateX(5px);
+}
+
+.item-index {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  min-width: 24px;
+}
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 22px 0;
+  text-align: center;
+  position: relative; z-index: 3;
+}
+.footer-copy {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 600px) {
+  .cat-btn { width: 100%; justify-content: center; }
+  .results-box { padding: 18px; }
+}
+</style>
 </head>
 <body>
-  <canvas id="rain-canvas"></canvas>
 
-  <h1>🪶 Jade’s Novel Forge</h1>
+<div class="bg-fixed"></div>
+<div class="bg-overlay"></div>
+<div class="particles" id="particles"></div>
 
-  <div id="chapters"></div>
-  <button id="add-chapter">＋ Add Chapter</button>
+<nav>
+  <div class="nav-brand" onclick="goHome()">✦ Nocturne Curations</div>
+  <div class="nav-status" id="nav-status">Select Your State</div>
+</nav>
 
-  <footer>© 2025 Jade — Write. Dream. Save.</footer>
+<div class="page">
 
-  <!-- Libraries for PDF export -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- ══ PAGE 1: MOOD SELECTION ══ -->
+  <div id="view-moods" class="view active">
+    <div class="header-block">
+      <div class="eyebrow">Atmosphere & Resonance</div>
+      <h1 class="main-title">How Does Your<br>Soul Feel Tonight?</h1>
+      <div class="divider">
+        <span class="div-sym">⟆</span>
+        <div class="div-line"></div>
+        <span class="div-sym">✦</span>
+        <div class="div-line"></div>
+        <span class="div-sym">⟇</span>
+      </div>
+      <p class="sub-prompt">Choose a mood to unveil curated titles from the archive.</p>
+    </div>
 
-  <script>
-    // === Rain effect ===
-    const canvas = document.getElementById("rain-canvas");
-    const ctx = canvas.getContext("2d");
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    resizeCanvas();
-    window.addEventListener("resize", resizeCanvas);
+    <div class="mood-grid">
+      <button class="glass-btn" onclick="selectMood('melancholic')">
+        <span class="mood-icon">🌧️</span>
+        <span class="mood-name">Melancholic</span>
+        <span class="mood-desc">Quiet rain, lingering grief, and bittersweet memories</span>
+      </button>
 
-    const drops = Array.from({length: 250}, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      length: Math.random() * 20 + 10,
-      speed: Math.random() * 5 + 5
-    }));
+      <button class="glass-btn" onclick="selectMood('forlorn')">
+        <span class="mood-icon">🌑</span>
+        <span class="mood-name">Dark & Forlorn</span>
+        <span class="mood-desc">Shadows, gothic dread, and existential isolation</span>
+      </button>
 
-    function drawRain() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.strokeStyle = "rgba(255,255,200,0.2)";
-      ctx.lineWidth = 1;
-      for (let d of drops) {
-        ctx.beginPath();
-        ctx.moveTo(d.x, d.y);
-        ctx.lineTo(d.x, d.y + d.length);
-        ctx.stroke();
-        d.y += d.speed;
-        if (d.y > canvas.height) {
-          d.y = -20;
-          d.x = Math.random() * canvas.width;
-        }
-      }
-      requestAnimationFrame(drawRain);
-    }
-    drawRain();
+      <button class="glass-btn" onclick="selectMood('nostalgic')">
+        <span class="mood-icon">🕯️</span>
+        <span class="mood-name">Nostalgic</span>
+        <span class="mood-desc">Fading warmth, distant summers, and things left behind</span>
+      </button>
 
-    // === Writing logic ===
-    let chapterCount = 0;
-    const chaptersDiv = document.getElementById("chapters");
-    const { jsPDF } = window.jspdf;
+      <button class="glass-btn" onclick="selectMood('ethereal')">
+        <span class="mood-icon">🦋</span>
+        <span class="mood-name">Ethereal & Dreamy</span>
+        <span class="mood-desc">Weightless wonder, starlight, and quiet surrealism</span>
+      </button>
 
-    function updateWordCount(chapterBox) {
-      const text = chapterBox.querySelector("textarea").value.trim();
-      const count = text ? text.split(/\s+/).length : 0;
-      chapterBox.querySelector(".wordcount").textContent = count + " words";
-    }
+      <button class="glass-btn" onclick="selectMood('defiant')">
+        <span class="mood-icon">🗡️</span>
+        <span class="mood-name">Defiant & Fierce</span>
+        <span class="mood-desc">Unbreakable will, rebellion, and burning against fate</span>
+      </button>
 
-    function createChapter() {
-      chapterCount++;
-      const box = document.createElement("div");
-      box.className = "chapter-box";
-      box.innerHTML = `
-        <label>Chapter Number</label>
-        <input type="text" value="${chapterCount}" class="chapter-number">
-        <label>Chapter Title</label>
-        <input type="text" placeholder="Untitled Chapter" class="chapter-title">
-        <label>Content</label>
-        <textarea placeholder="Begin writing your golden tale..."></textarea>
-        <div class="stats">Word Count: <span class="wordcount">0</span></div>
-        <div class="chapter-actions">
-          <button class="btn save-btn">💾 Save as PDF</button>
-          <button class="btn delete-btn">🗑 Delete</button>
-        </div>
-      `;
-      chaptersDiv.appendChild(box);
+      <button class="glass-btn" onclick="selectMood('serene')">
+        <span class="mood-icon">🌙</span>
+        <span class="mood-name">Midnight Calm</span>
+        <span class="mood-desc">Still waters, solitary peace, and gentle solitude</span>
+      </button>
+    </div>
+  </div>
 
-      const textarea = box.querySelector("textarea");
-      textarea.addEventListener("input", () => updateWordCount(box));
+  <!-- ══ PAGE 2: CATEGORY & TITLES ══ -->
+  <div id="view-explore" class="view">
+    <div class="top-controls">
+      <button class="back-btn" onclick="goHome()">← Return to Moods</button>
+      <span id="selected-mood-badge" style="font-family:'Space Mono',monospace; font-size:11px; color:var(--rose); letter-spacing:0.15em; text-transform:uppercase;"></span>
+    </div>
 
-      box.querySelector(".save-btn").addEventListener("click", async () => {
-        const pdf = new jsPDF("p", "pt", "a4");
-        const scale = 2;
+    <div class="header-block" style="margin-bottom: 30px;">
+      <div class="eyebrow">The Archive Opens</div>
+      <h2 class="main-title" style="font-size: clamp(24px, 4.5vw, 42px);">What Would You Like To Do?</h2>
+      <p class="sub-prompt">Select a medium below to reveal its names.</p>
+    </div>
 
-        const clone = box.cloneNode(true);
-        clone.style.width = "600px";
-        clone.style.margin = "0 auto";
-        document.body.appendChild(clone);
+    <div class="category-row">
+      <button class="cat-btn" data-cat="quotes" onclick="selectCategory('quotes')">📜 Quotes</button>
+      <button class="cat-btn" data-cat="songs" onclick="selectCategory('songs')">🎵 Songs</button>
+      <button class="cat-btn" data-cat="animeMovies" onclick="selectCategory('animeMovies')">⛩️ Anime Movies</button>
+      <button class="cat-btn" data-cat="movies" onclick="selectCategory('movies')">🎬 Movies</button>
+      <button class="cat-btn" data-cat="series" onclick="selectCategory('series')">🕯️ Anime & Series</button>
+    </div>
 
-        const canvasData = await html2canvas(clone, {
-          scale,
-          backgroundColor: null
-        });
+    <div class="results-box" id="results-box">
+      <div class="results-placeholder">
+        Choose a category above to summon the list...
+      </div>
+    </div>
+  </div>
 
-        const imgData = canvasData.toDataURL("image/png");
-        const pageWidth = pdf.internal.pageSize.getWidth();
-        const pageHeight = (canvasData.height * pageWidth) / canvasData.width;
+</div>
 
-        pdf.addImage(imgData, "PNG", 0, 0, pageWidth, pageHeight);
-        const title = box.querySelector(".chapter-title").value || "Untitled";
-        pdf.save(`Chapter_${chapterCount}_${title}.pdf`);
-        clone.remove();
-      });
+<footer>
+  <div class="footer-copy">✦ Nocturne Archive · Names Only · No Tracking ✦</div>
+</footer>
 
-      box.querySelector(".delete-btn").addEventListener("click", () => {
-        box.remove();
-      });
-    }
+<script>
+// Floating particles
+const particleContainer = document.getElementById('particles');
+for (let i = 0; i < 28; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.left = Math.random() * 100 + 'vw';
+  p.style.animationDuration = (8 + Math.random() * 14) + 's';
+  p.style.animationDelay = (Math.random() * 10) + 's';
+  p.style.width = p.style.height = (Math.random() > 0.7 ? 3 : 2) + 'px';
+  particleContainer.appendChild(p);
+}
 
-    document.getElementById("add-chapter").addEventListener("click", createChapter);
+// Curated Archive (Titles & Quotes only)
+const ARCHIVE = {
+  melancholic: {
+    label: "🌧️ Melancholic",
+    quotes: [
+      "“Grief is just love with nowhere left to go.”",
+      "“Some nights are made only for remembering what cannot return.”",
+      "“We were never meant to keep everything we held.”",
+      "“Even the rain sounds tired when it falls on empty streets.”",
+      "“Silence is the loudest answer a departed soul can leave.”"
+    ],
+    songs: [
+      "Glimpse of Us — Joji",
+      "Space Song — Beach House",
+      "The Night We Met — Lord Huron",
+      "Fourth of July — Sufjan Stevens",
+      "Between the Bars — Elliott Smith"
+    ],
+    animeMovies: [
+      "5 Centimeters per Second",
+      "I Want to Eat Your Pancreas",
+      "A Silent Voice",
+      "The Garden of Words",
+      "Grave of the Fireflies"
+    ],
+    movies: [
+      "Manchester by the Sea",
+      "Eternal Sunshine of the Spotless Mind",
+      "Aftersun",
+      "Her",
+      "Blue Valentine"
+    ],
+    series: [
+      "Violet Evergarden",
+      "Your Lie in April",
+      "Anohana: The Flower We Saw That Day",
+      "Normal People",
+      "The Leftovers"
+    ]
+  },
 
-    createChapter();
-  </script>
+  forlorn: {
+    label: "🌑 Dark & Forlorn",
+    quotes: [
+      "“Stare long enough into the abyss, and you begin to prefer its company.”",
+      "“Not all who wander in the dark are looking for a light.”",
+      "“In the absence of dawn, shadows learn to wear crowns.”",
+      "“Fear is fleeting; emptiness is patient.”",
+      "“What breaks in the dark rarely asks to be mended.”"
+    ],
+    songs: [
+      "Teardrop — Massive Attack",
+      "Chamber of Reflection — Mac DeMarco",
+      "Apocalypse — Cigarettes After Sex",
+      "Me and the Devil — Soap&Skin",
+      "Exit Music (For a Film) — Radiohead"
+    ],
+    animeMovies: [
+      "Angel's Egg",
+      "Perfect Blue",
+      "Vampire Hunter D: Bloodlust",
+      "Jin-Roh: The Wolf Brigade",
+      "Berserk: The Golden Age Arc III - The Advent"
+    ],
+    movies: [
+      "The Lighthouse",
+      "Blade Runner 2049",
+      "The Crow (1994)",
+      "Donnie Darko",
+      "Nosferatu"
+    ],
+    series: [
+      "Texhnolyze",
+      "Serial Experiments Lain",
+      "Monster",
+      "Dark",
+      "True Detective (Season 1)"
+    ]
+  },
+
+  nostalgic: {
+    label: "🕯️ Nostalgic",
+    quotes: [
+      "“You never know you are in the golden days until they turn to dust.”",
+      "“Every old song is a doorway back to someone you used to be.”",
+      "“Childhood ends the day summer stops feeling endless.”",
+      "“We outgrow places, yet our ghosts still live inside them.”",
+      "“A photograph is only a fossil of a vanished second.”"
+    ],
+    songs: [
+      "Kids — Current Joys",
+      "1979 — The Smashing Pumpkins",
+      "Ribs — Lorde",
+      "My Kind of Woman — Mac DeMarco",
+      "Sweater Weather — The Neighbourhood"
+    ],
+    animeMovies: [
+      "Spirited Away",
+      "Whisper of the Heart",
+      "Only Yesterday",
+      "The Girl Who Leapt Through Time",
+      "Summer Wars"
+    ],
+    movies: [
+      "Stand by Me",
+      "Dead Poets Society",
+      "The Perks of Being a Wallflower",
+      "Cinema Paradiso",
+      "Midnight in Paris"
+    ],
+    series: [
+      "FLCL (Fooly Cooly)",
+      "Samurai Champloo",
+      "Stranger Things",
+      "Freaks and Geeks",
+      "Erased"
+    ]
+  },
+
+  ethereal: {
+    label: "🦋 Ethereal & Dreamy",
+    quotes: [
+      "“Between waking and sleep lies the only kingdom without borders.”",
+      "“She walked as though gravity were merely a polite suggestion.”",
+      "“Some dreams feel more real than the mornings that destroy them.”",
+      "“Stardust does not mourn the sky it fell from.”",
+      "“Wonder is the quietest form of magic.”"
+    ],
+    songs: [
+      "Midnight City — M83",
+      "Genesis — Grimes",
+      "Svefn-g-englar — Sigur Rós",
+      "Resonance — HOME",
+      "Cherry-coloured Funk — Cocteau Twins"
+    ],
+    animeMovies: [
+      "Your Name",
+      "Howl's Moving Castle",
+      "Paprika",
+      "Children of the Sea",
+      "Belle"
+    ],
+    movies: [
+      "Interstellar",
+      "The Fountain",
+      "Pan's Labyrinth",
+      "Arrival",
+      "The Secret Life of Walter Mitty"
+    ],
+    series: [
+      "Mushishi",
+      "Land of the Lustrous",
+      "Frieren: Beyond Journey's End",
+      "Sonny Boy",
+      "The OA"
+    ]
+  },
+
+  defiant: {
+    label: "🗡️ Defiant & Fierce",
+    quotes: [
+      "“If fate has already written the ending, tear out the page.”",
+      "“Kneel to nothing that demands your soul as tribute.”",
+      "“A spark in the dark is a declaration of war against the night.”",
+      "“Let them call it madness; history calls it survival.”",
+      "“Even chained, a wolf remembers the taste of freedom.”"
+    ],
+    songs: [
+      "Bury the Light — Casey Edwards",
+      "Warriors — Imagine Dragons",
+      "No Church in the Wild — JAY-Z & Kanye West",
+      "The Rumbling — SiM",
+      "Seven Nation Army — The White Stripes"
+    ],
+    animeMovies: [
+      "Princess Mononoke",
+      "Akira",
+      "Sword of the Stranger",
+      "Redline",
+      "Promare"
+    ],
+    movies: [
+      "Mad Max: Fury Road",
+      "Gladiator",
+      "V for Vendetta",
+      "Dune: Part Two",
+      "John Wick"
+    ],
+    series: [
+      "Attack on Titan",
+      "Berserk (1997)",
+      "Vinland Saga",
+      "Arcane",
+      "Code Geass"
+    ]
+  },
+
+  serene: {
+    label: "🌙 Midnight Calm",
+    quotes: [
+      "“Peace begins the moment you stop arguing with the night.”",
+      "“The moon asks nothing of the ocean, yet the tides still answer.”",
+      "“Solitude is only lonely when you forget your own company.”",
+      "“Breathe slowly; even the stars take eons to burn.”",
+      "“Stillness is where the weary mind repairs itself.”"
+    ],
+    songs: [
+      "Clair de Lune — Claude Debussy",
+      "weightless — Marconi Union",
+      "Sunset Lover — Petit Biscuit",
+      "Nuvole Bianche — Ludovico Einaudi",
+      "Holocene — Bon Iver"
+    ],
+    animeMovies: [
+      "My Neighbor Totoro",
+      "Kiki's Delivery Service",
+      "A Whisker Away",
+      "The Tale of the Princess Kaguya",
+      "Words Bubble Up Like Soda Pop"
+    ],
+    movies: [
+      "Lost in Translation",
+      "Paterson",
+      "Perfect Days",
+      "The Secret World of Arrietty",
+      "Columbus"
+    ],
+    series: [
+      "Laid-Back Camp (Yuru Camp)",
+      "Natsume's Book of Friends",
+      "Midnight Diner: Tokyo Stories",
+      "Barakamon",
+      "March Comes in Like a Lion"
+    ]
+  }
+};
+
+let currentMood = null;
+
+function selectMood(moodKey) {
+  currentMood = moodKey;
+  const moodData = ARCHIVE[moodKey];
+
+  document.getElementById('selected-mood-badge').textContent = moodData.label;
+  document.getElementById('nav-status').textContent = moodData.label;
+
+  // Reset active category buttons & results box
+  document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+  document.getElementById('results-box').innerHTML = `
+    <div class="results-placeholder">
+      Choose a category above to summon the list...
+    </div>
+  `;
+
+  // Switch view
+  document.getElementById('view-moods').classList.remove('active');
+  document.getElementById('view-explore').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function selectCategory(catKey) {
+  if (!currentMood) return;
+
+  // Update active button styling
+  document.querySelectorAll('.cat-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.cat === catKey);
+  });
+
+  const items = ARCHIVE[currentMood][catKey] || [];
+  const isQuote = catKey === 'quotes';
+
+  const listHTML = items.map((item, idx) => `
+    <li class="title-item ${isQuote ? 'is-quote' : ''}">
+      <span class="item-index">0${idx + 1}</span>
+      <span>${item}</span>
+    </li>
+  `).join('');
+
+  document.getElementById('results-box').innerHTML = `
+    <ul class="title-list">${listHTML}</ul>
+  `;
+}
+
+function goHome() {
+  currentMood = null;
+  document.getElementById('nav-status').textContent = 'Select Your State';
+  document.getElementById('view-explore').classList.remove('active');
+  document.getElementById('view-moods').classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
 </body>
 </html>
