@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nocturne Oracle — Single Summon Archive</title>
+<title>Nocturne Sanctuary — Gentle Picks for Friends</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -35,9 +35,6 @@ body {
   flex-direction: column;
 }
 
-/* ══════════════════════════════════════
-   BACKGROUND & PARTICLES
-══════════════════════════════════════ */
 .bg-fixed {
   position: fixed; inset: 0; z-index: 0;
   background-image: url('https://i.pinimg.com/1200x/44/09/cc/4409cc355c854053490939becb25fa69.jpg');
@@ -70,9 +67,6 @@ body {
   100% { transform: translateY(-10vh) translateX(40px); opacity: 0; }
 }
 
-/* ══════════════════════════════════════
-   NAV
-══════════════════════════════════════ */
 nav {
   position: sticky; top: 0; z-index: 100;
   padding: 14px 28px;
@@ -98,9 +92,6 @@ nav {
   text-transform: uppercase;
 }
 
-/* ══════════════════════════════════════
-   MAIN CONTAINER & VIEW TRANSITIONS
-══════════════════════════════════════ */
 .page {
   position: relative; z-index: 3;
   max-width: 960px; width: 100%;
@@ -116,21 +107,13 @@ nav {
   display: none;
   animation: fadeIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
-.view.active {
-  display: block;
-}
+.view.active { display: block; }
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(14px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ══════════════════════════════════════
-   HEADERS & DIVIDERS
-══════════════════════════════════════ */
-.header-block {
-  text-align: center;
-  margin-bottom: 40px;
-}
+.header-block { text-align: center; margin-bottom: 40px; }
 .eyebrow {
   font-family: 'Space Mono', monospace;
   font-size: 10px; letter-spacing: 0.3em;
@@ -148,9 +131,9 @@ nav {
 
 .main-title {
   font-family: 'Cinzel Decorative', serif;
-  font-size: clamp(28px, 5.5vw, 54px);
+  font-size: clamp(28px, 5.5vw, 52px);
   font-weight: 900;
-  line-height: 1.1;
+  line-height: 1.12;
   letter-spacing: 0.04em;
   background: linear-gradient(175deg, #f5f0ff 0%, #d8b4fe 35%, #a855f7 65%, #7c3aed 100%);
   -webkit-background-clip: text;
@@ -177,9 +160,6 @@ nav {
   50%     { opacity: 1; text-shadow: 0 0 12px var(--accent); }
 }
 
-/* ══════════════════════════════════════
-   TRANSPARENT GLASS BUTTONS (MOODS)
-══════════════════════════════════════ */
 .mood-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -231,7 +211,7 @@ nav {
   font-family: 'Cinzel', serif;
   font-size: 16px;
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--text);
 }
@@ -242,9 +222,6 @@ nav {
   color: var(--muted);
 }
 
-/* ══════════════════════════════════════
-   VIEW 2: CATEGORY SELECTION & SINGLE RESULT
-══════════════════════════════════════ */
 .top-controls {
   display: flex;
   justify-content: space-between;
@@ -281,7 +258,7 @@ nav {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 12px;
+  gap: 14px;
   margin-bottom: 36px;
 }
 
@@ -290,7 +267,7 @@ nav {
   backdrop-filter: blur(10px);
   border: 1px solid var(--border);
   border-radius: 6px;
-  padding: 13px 22px;
+  padding: 14px 26px;
   color: var(--silver);
   font-family: 'Cinzel', serif;
   font-size: 12px;
@@ -317,9 +294,6 @@ nav {
   box-shadow: 0 0 22px rgba(168, 85, 247, 0.4);
 }
 
-/* ══════════════════════════════════════
-   SINGLE SUMMON DISPLAY CARD
-══════════════════════════════════════ */
 .results-box {
   background: rgba(10, 5, 24, 0.42);
   backdrop-filter: blur(14px);
@@ -345,7 +319,7 @@ nav {
   display: flex;
   flex-direction: column;
   align-items: center;
-  max-width: 540px;
+  max-width: 560px;
   width: 100%;
   animation: fadeIn 0.4s ease forwards;
 }
@@ -426,7 +400,6 @@ nav {
   transform: translateY(-2px);
 }
 
-/* Loading Spinner */
 .loader-sigil {
   font-size: 28px;
   color: var(--accent);
@@ -434,14 +407,11 @@ nav {
   margin-bottom: 12px;
 }
 @keyframes spinSigil {
-  0% { transform: rotate(0deg) scale(1); opacity: 0.6; }
-  50% { transform: rotate(180deg) scale(1.15); opacity: 1; }
+  0%   { transform: rotate(0deg) scale(1); opacity: 0.6; }
+  50%  { transform: rotate(180deg) scale(1.15); opacity: 1; }
   100% { transform: rotate(360deg) scale(1); opacity: 0.6; }
 }
 
-/* ══════════════════════════════════════
-   FOOTER
-══════════════════════════════════════ */
 footer {
   border-top: 1px solid var(--border);
   padding: 22px 0;
@@ -469,17 +439,17 @@ footer {
 <div class="particles" id="particles"></div>
 
 <nav>
-  <div class="nav-brand" onclick="goHome()">✦ Nocturne Oracle</div>
-  <div class="nav-status" id="nav-status">Select Your State</div>
+  <div class="nav-brand" onclick="goHome()">✦ Nocturne Sanctuary</div>
+  <div class="nav-status" id="nav-status">Pick Your Mood</div>
 </nav>
 
 <div class="page">
 
-  <!-- ══ PAGE 1: MOOD SELECTION ══ -->
+  <!-- ══ PAGE 1: SIMPLE MOODS ══ -->
   <div id="view-moods" class="view active">
     <div class="header-block">
-      <div class="eyebrow">Live Ether Summoning</div>
-      <h1 class="main-title">How Does Your<br>Soul Feel Tonight? Alina</h1>
+      <div class="eyebrow">A Quiet Corner For Friends</div>
+      <h1 class="main-title">How Are You<br>Feeling Today? Alina</h1>
       <div class="divider">
         <span class="div-sym">⟆</span>
         <div class="div-line"></div>
@@ -487,72 +457,70 @@ footer {
         <div class="div-line"></div>
         <span class="div-sym">⟇</span>
       </div>
-      <p class="sub-prompt">Choose a mood to summon a single random title from across the web.</p>
+      <p class="sub-prompt">Pick a mood to get one gentle quote, song, or anime movie at a time.</p>
     </div>
 
     <div class="mood-grid">
-      <button class="glass-btn" onclick="selectMood('melancholic')">
+      <button class="glass-btn" onclick="selectMood('sad')">
         <span class="mood-icon">🌧️</span>
-        <span class="mood-name">Melancholic</span>
-        <span class="mood-desc">Quiet rain, lingering grief, and bittersweet memories</span>
+        <span class="mood-name">Sad & Heavy</span>
+        <span class="mood-desc">When your heart feels full and you need soft comfort</span>
       </button>
 
-      <button class="glass-btn" onclick="selectMood('forlorn')">
-        <span class="mood-icon">🌑</span>
-        <span class="mood-name">Dark & Forlorn</span>
-        <span class="mood-desc">Shadows, gothic dread, and existential isolation</span>
+      <button class="glass-btn" onclick="selectMood('tired')">
+        <span class="mood-icon">🪫</span>
+        <span class="mood-name">Tired & Low</span>
+        <span class="mood-desc">Low energy days when rest matters more than rushing</span>
       </button>
 
-      <button class="glass-btn" onclick="selectMood('nostalgic')">
+      <button class="glass-btn" onclick="selectMood('oldDays')">
         <span class="mood-icon">🕯️</span>
-        <span class="mood-name">Nostalgic</span>
-        <span class="mood-desc">Fading warmth, distant summers, and things left behind</span>
+        <span class="mood-name">Missing Old Days</span>
+        <span class="mood-desc">Warm memories of past seasons and old friends</span>
       </button>
 
-      <button class="glass-btn" onclick="selectMood('ethereal')">
+      <button class="glass-btn" onclick="selectMood('dreamy')">
         <span class="mood-icon">🦋</span>
-        <span class="mood-name">Ethereal & Dreamy</span>
-        <span class="mood-desc">Weightless wonder, starlight, and quiet surrealism</span>
+        <span class="mood-name">Dreamy</span>
+        <span class="mood-desc">Soft wonder, night skies, and drifting thoughts</span>
       </button>
 
-      <button class="glass-btn" onclick="selectMood('defiant')">
+      <button class="glass-btn" onclick="selectMood('courage')">
         <span class="mood-icon">🗡️</span>
-        <span class="mood-name">Defiant & Fierce</span>
-        <span class="mood-desc">Unbreakable will, rebellion, and burning against fate</span>
+        <span class="mood-name">Need Courage</span>
+        <span class="mood-desc">Finding strength to keep going step by step</span>
       </button>
 
-      <button class="glass-btn" onclick="selectMood('serene')">
+      <button class="glass-btn" onclick="selectMood('peaceful')">
         <span class="mood-icon">🌙</span>
-        <span class="mood-name">Midnight Calm</span>
-        <span class="mood-desc">Still waters, solitary peace, and gentle solitude</span>
+        <span class="mood-name">Quiet & Peaceful</span>
+        <span class="mood-desc">Calm nights, slow breaths, and simple stillness</span>
       </button>
     </div>
   </div>
 
-  <!-- ══ PAGE 2: CATEGORY & SINGLE SUMMON ══ -->
+  <!-- ══ PAGE 2: QUOTES, MUSIC, ANIME MOVIES ONLY ══ -->
   <div id="view-explore" class="view">
     <div class="top-controls">
-      <button class="back-btn" onclick="goHome()">← Return to Moods</button>
+      <button class="back-btn" onclick="goHome()">← Back to Moods</button>
       <span id="selected-mood-badge" style="font-family:'Space Mono',monospace; font-size:11px; color:var(--rose); letter-spacing:0.15em; text-transform:uppercase;"></span>
     </div>
 
     <div class="header-block" style="margin-bottom: 30px;">
-      <div class="eyebrow">Single Oracle Pull</div>
+      <div class="eyebrow">One Pick At A Time</div>
       <h2 class="main-title" style="font-size: clamp(24px, 4.5vw, 42px);">What Would You Like To Do?</h2>
-      <p class="sub-prompt">Select a medium to summon one random name & image.</p>
+      <p class="sub-prompt">Tap a button to pull one random pick.</p>
     </div>
 
     <div class="category-row">
-      <button class="cat-btn" data-cat="quotes" onclick="summonCategory('quotes')">📜 Quote</button>
-      <button class="cat-btn" data-cat="songs" onclick="summonCategory('songs')">🎵 Song</button>
-      <button class="cat-btn" data-cat="animeMovies" onclick="summonCategory('animeMovies')">⛩️ Anime Movie</button>
-      <button class="cat-btn" data-cat="movies" onclick="summonCategory('movies')">🎬 Movie</button>
-      <button class="cat-btn" data-cat="series" onclick="summonCategory('series')">🕯️ Anime Series</button>
+      <button class="cat-btn" data-cat="quotes" onclick="summonCategory('quotes')">📜 Quotes</button>
+      <button class="cat-btn" data-cat="songs" onclick="summonCategory('songs')">🎵 Music</button>
+      <button class="cat-btn" data-cat="animeMovies" onclick="summonCategory('animeMovies')">⛩️ Anime</button>
     </div>
 
     <div class="results-box" id="results-box">
       <div class="results-placeholder">
-        Choose a medium above to summon one random omen...
+        Pick Quotes, Music, or Anime above to get one recommendation...
       </div>
     </div>
   </div>
@@ -560,11 +528,10 @@ footer {
 </div>
 
 <footer>
-  <div class="footer-copy">✦ Nocturne Oracle · Live API Summons · One at a Time ✦</div>
+  <div class="footer-copy">✦ Nocturne Sanctuary · Quotes, Music & Anime Movies · One At A Time ✦</div>
 </footer>
 
 <script>
-// Floating particles
 const particleContainer = document.getElementById('particles');
 for (let i = 0; i < 28; i++) {
   const p = document.createElement('div');
@@ -576,65 +543,79 @@ for (let i = 0; i < 28; i++) {
   particleContainer.appendChild(p);
 }
 
-// Mood search terms for APIs
+// Warm, healing, understanding, and motivational quotes
+const HEALING_QUOTES = [
+  { q: "You are doing great, take care of yourself. Even small steps forward still count.", a: "A Gentle Reminder" },
+  { q: "It is okay to rest before you feel completely finished. You are allowed to breathe.", a: "Soft Sanctuary" },
+  { q: "You do not have to solve your whole life tonight. Just get through this hour gently.", a: "Night Note" },
+  { q: "Your feelings make sense, even when they feel heavy to carry alone.", a: "Understanding" },
+  { q: "Be as kind to yourself as you would be to a close friend having a hard day.", a: "Care & Grace" },
+  { q: "You have survived every hard day so far. Give yourself credit for still being here.", a: "Quiet Strength" },
+  { q: "Slow down for a moment. Drink some water, unclench your shoulders, and let today be enough.", a: "Take Care" },
+  { q: "Healing is not a straight line; pausing is part of the journey too.", a: "Steady Pace" },
+  { q: "You are worthy of care even on the days you feel like you did very little.", a: "Gentle Truth" },
+  { q: "Softness is not weakness. Choosing to stay kind in a tough world takes real heart.", a: "Warmth" },
+  { q: "One quiet morning can change how heavy yesterday felt.", a: "New Dawn" },
+  { q: "You do not have to carry every worry at once. Set one down tonight.", a: "Lighter Load" }
+];
+
+// Simple-vocabulary mood configs + MyAnimeList genre IDs for Jikan v4 anime movies
 const MOOD_CONFIG = {
-  melancholic: {
-    label: "🌧️ Melancholic",
-    songTerms: ["sad piano", "melancholy indie", "rain acoustic", "heartbreak ballad", "slowcore"],
-    movieTerms: ["love", "rain", "goodbye", "winter", "blue", "eternal"],
+  sad: {
+    label: "🌧️ Sad & Heavy",
+    songTerms: ["comforting acoustic", "soft piano ballad", "gentle indie", "healing song", "rainy day song"],
     animeGenre: "8" // Drama
   },
-  forlorn: {
-    label: "🌑 Dark & Forlorn",
-    songTerms: ["dark ambient", "gothic rock", "darkwave", "doom metal", "post punk"],
-    movieTerms: ["dark", "night", "shadow", "ghost", "crow", "blood"],
-    animeGenre: "14" // Horror
-  },
-  nostalgic: {
-    label: "🕯️ Nostalgic",
-    songTerms: ["nostalgic indie", "retro synthwave", "80s classic", "childhood", "dream pop"],
-    movieTerms: ["summer", "yesterday", "home", "youth", "cinema", "time"],
+  tired: {
+    label: "🪫 Tired & Low",
+    songTerms: ["chill lofi", "sleep ambient", "soft acoustic", "calm instrumental", "slow indie"],
     animeGenre: "36" // Slice of Life
   },
-  ethereal: {
-    label: "🦋 Ethereal & Dreamy",
-    songTerms: ["shoegaze", "ambient space", "ethereal", "celestial", "chillwave"],
-    movieTerms: ["star", "moon", "dream", "sky", "magic", "labyrinth"],
+  oldDays: {
+    label: "🕯️ Missing Old Days",
+    songTerms: ["nostalgic song", "classic throwback", "summer memories", "indie folk", "retro chill"],
+    animeGenre: "36" // Slice of Life
+  },
+  dreamy: {
+    label: "🦋 Dreamy",
+    songTerms: ["dream pop", "space ambient", "ethereal chill", "night drive", "shoegaze"],
     animeGenre: "10" // Fantasy
   },
-  defiant: {
-    label: "🗡️ Defiant & Fierce",
-    songTerms: ["epic rock", "metal", "rebellion", "orchestral battle", "hard rock"],
-    movieTerms: ["war", "king", "blade", "fury", "fire", "iron"],
+  courage: {
+    label: "🗡️ Need Courage",
+    songTerms: ["hopeful anthem", "uplifting rock", "rise up song", "inspiring indie", "cinematic hope"],
     animeGenre: "1" // Action
   },
-  serene: {
-    label: "🌙 Midnight Calm",
-    songTerms: ["lofi sleep", "classical piano", "peaceful acoustic", "meditation", "nocturne"],
-    movieTerms: ["sea", "garden", "wind", "forest", "silent", "river"],
+  peaceful: {
+    label: "🌙 Quiet & Peaceful",
+    songTerms: ["peaceful piano", "calm night", "nature ambient", "soft meditation", "gentle harp"],
     animeGenre: "36" // Slice of Life
   }
 };
 
 let currentMood = null;
 let currentCategory = null;
-let lastPickedTitle = ""; // prevents pulling the exact same title twice in a row
+let lastPicked = "";
 
-function pickRandomAvoidRepeat(arr, titleExtractor) {
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function pickRandomAvoidRepeat(arr, getName) {
   if (!arr || arr.length === 0) return null;
   if (arr.length === 1) return arr[0];
-  let item = arr[Math.floor(Math.random() * arr.length)];
-  if (titleExtractor(item) === lastPickedTitle) {
-    item = arr[(arr.indexOf(item) + 1) % arr.length];
+  let chosen = arr[Math.floor(Math.random() * arr.length)];
+  if (getName(chosen) === lastPicked) {
+    chosen = arr[(arr.indexOf(chosen) + 1) % arr.length];
   }
-  lastPickedTitle = titleExtractor(item);
-  return item;
+  lastPicked = getName(chosen);
+  return chosen;
 }
 
 function selectMood(moodKey) {
   currentMood = moodKey;
   currentCategory = null;
-  lastPickedTitle = "";
+  lastPicked = "";
   const cfg = MOOD_CONFIG[moodKey];
 
   document.getElementById('selected-mood-badge').textContent = cfg.label;
@@ -643,7 +624,7 @@ function selectMood(moodKey) {
   document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
   document.getElementById('results-box').innerHTML = `
     <div class="results-placeholder">
-      Choose a medium above to summon one random omen...
+      Pick Quotes, Music, or Anime above to get one recommendation...
     </div>
   `;
 
@@ -655,10 +636,34 @@ function selectMood(moodKey) {
 function goHome() {
   currentMood = null;
   currentCategory = null;
-  document.getElementById('nav-status').textContent = 'Select Your State';
+  document.getElementById('nav-status').textContent = 'Pick Your Mood';
   document.getElementById('view-explore').classList.remove('active');
   document.getElementById('view-moods').classList.add('active');
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+async function fetchJikanAnimeMovies(genreId) {
+  // Fetch anime movies (type=movie&sfw=true) with simple retry on HTTP 429 rate limits
+  const urls = [
+    `https://api.jikan.moe/v4/anime?type=movie&genres=${genreId}&sfw=true&order_by=popularity&limit=25&page=1`,
+    `https://api.jikan.moe/v4/anime?type=movie&sfw=true&order_by=score&sort=desc&limit=25&page=1`
+  ];
+
+  for (const url of urls) {
+    let res = await fetch(url);
+    if (res.status === 429) {
+      await sleep(1100);
+      res = await fetch(url);
+    }
+    if (res.ok) {
+      const data = await res.json();
+      const moviesOnly = (data.data || []).filter(
+        a => a.type === 'Movie' && (a.images?.jpg?.large_image_url || a.images?.jpg?.image_url)
+      );
+      if (moviesOnly.length > 0) return moviesOnly;
+    }
+  }
+  return [];
 }
 
 async function summonCategory(catKey) {
@@ -672,96 +677,77 @@ async function summonCategory(catKey) {
   const box = document.getElementById('results-box');
   box.innerHTML = `
     <div class="loader-sigil">✦</div>
-    <div class="results-placeholder">Reaching into the ether...</div>
+    <div class="results-placeholder">Finding one pick for you...</div>
   `;
 
   const cfg = MOOD_CONFIG[currentMood];
 
   try {
     if (catKey === 'quotes') {
-      const randomId = Math.floor(Math.random() * 1400) + 1;
-      const res = await fetch(`https://dummyjson.com/quotes/${randomId}`);
-      const data = await res.json();
-
-      renderSingleResult({
-        type: "Random Quote",
-        isQuote: true,
-        quote: `“${data.quote}”`,
-        subtitle: `— ${data.author}`
-      });
+      // 65% chance for a warm healing/motivational quote; 35% chance for a live random quote from DummyJSON
+      if (Math.random() < 0.65) {
+        const picked = pickRandomAvoidRepeat(HEALING_QUOTES, item => item.q);
+        renderSingleResult({
+          type: "Healing Quote",
+          isQuote: true,
+          quote: `“${picked.q}”`,
+          subtitle: `— ${picked.a}`
+        });
+      } else {
+        const randomId = Math.floor(Math.random() * 1400) + 1;
+        const res = await fetch(`https://dummyjson.com/quotes/${randomId}`);
+        const data = await res.json();
+        renderSingleResult({
+          type: "Quote From The Web",
+          isQuote: true,
+          quote: `“${data.quote}”`,
+          subtitle: `— ${data.author}`
+        });
+      }
 
     } else if (catKey === 'songs') {
       const term = encodeURIComponent(cfg.songTerms[Math.floor(Math.random() * cfg.songTerms.length)]);
       const res = await fetch(`https://itunes.apple.com/search?term=${term}&media=music&entity=song&limit=40`);
       const data = await res.json();
-      const track = pickRandomAvoidRepeat(data.results, t => t.trackName);
+      const validTracks = (data.results || []).filter(t => t.trackName && t.artworkUrl100);
+      const track = pickRandomAvoidRepeat(validTracks, t => t.trackName);
 
-      if (!track) throw new Error("No track found");
-      const highResArt = track.artworkUrl100.replace('100x100bb', '600x600bb');
+      if (!track) throw new Error("No song found");
+      const coverUrl = track.artworkUrl100.replace('100x100bb', '600x600bb');
 
       renderSingleResult({
-        type: "Song Summon",
-        image: highResArt,
+        type: "Song Pick",
+        image: coverUrl,
         isSquare: true,
         title: track.trackName,
-        subtitle: track.artistName
+        subtitle: track.artistName || "Unknown Artist"
       });
 
-    } else if (catKey === 'movies') {
-      // Single clean keyword guarantees iTunes Movie API returns a full list of real movies + posters
-      const term = encodeURIComponent(cfg.movieTerms[Math.floor(Math.random() * cfg.movieTerms.length)]);
-      const res = await fetch(`https://itunes.apple.com/search?term=${term}&media=movie&entity=movie&limit=50`);
-      const data = await res.json();
+    } else if (catKey === 'animeMovies') {
+      const movies = await fetchJikanAnimeMovies(cfg.animeGenre);
+      const anime = pickRandomAvoidRepeat(movies, a => a.title_english || a.title);
 
-      // Filter to ensure items have artwork
-      const validMovies = (data.results || []).filter(m => m.artworkUrl100 && m.trackName);
-      const movie = pickRandomAvoidRepeat(validMovies, m => m.trackName);
-
-      if (!movie) throw new Error("No movie found");
-      const highResPoster = movie.artworkUrl100.replace('100x100bb', '600x600bb');
-      const year = movie.releaseDate ? movie.releaseDate.slice(0, 4) : '';
-
-      renderSingleResult({
-        type: "Movie Summon",
-        image: highResPoster,
-        isSquare: false,
-        title: movie.trackName,
-        subtitle: year ? `Released ${year}` : 'Feature Film'
-      });
-
-    } else if (catKey === 'animeMovies' || catKey === 'series') {
-      const animeType = catKey === 'animeMovies' ? 'movie' : 'tv';
-      // Keeping page=1 or 2 with limit=25 ensures Jikan always returns 25 valid entries without empty pages
-      const page = Math.floor(Math.random() * 2) + 1;
-      const url = `https://api.jikan.moe/v4/anime?genres=${cfg.animeGenre}&type=${animeType}&order_by=score&sort=desc&sfw=true&page=${page}&limit=25`;
-
-      const res = await fetch(url);
-      if (!res.ok) throw new Error("Jikan rate limit");
-      const data = await res.json();
-
-      const validAnime = (data.data || []).filter(a => a.images?.jpg?.image_url);
-      const anime = pickRandomAvoidRepeat(validAnime, a => a.title_english || a.title);
-
-      if (!anime) throw new Error("No anime found");
+      if (!anime) throw new Error("No anime movie found");
       const posterUrl = anime.images.jpg.large_image_url || anime.images.jpg.image_url;
-      const displayTitle = anime.title_english || anime.title;
+      const title = anime.title_english || anime.title;
+      const year = anime.year || (anime.aired?.from ? anime.aired.from.slice(0, 4) : "Anime Movie");
 
       renderSingleResult({
-        type: catKey === 'animeMovies' ? "Anime Movie Summon" : "Anime Series Summon",
+        type: "Anime Movie Pick",
         image: posterUrl,
         isSquare: false,
-        title: displayTitle,
-        subtitle: anime.year ? `${anime.year}` : (anime.status || 'Anime')
+        title: title,
+        subtitle: `${year}`
       });
     }
 
   } catch (err) {
     box.innerHTML = `
       <div class="results-placeholder" style="color:var(--rose);">
-        The ether flickered (API rate-limit or network hiccup). Wait a second and summon again.
+        Couldn't reach that source right now. Give it a second and try again.
       </div>
       <br>
-      <button class="reroll-btn" onclick="summonCategory('${catKey}')">✦ Summon Again</button>
+      <button class="reroll-btn" onclick="summonCategory('${catKey}')">✦ Try Again</button>
     `;
   }
 }
@@ -775,7 +761,7 @@ function renderSingleResult(item) {
         <div class="summon-type">${item.type}</div>
         <div class="summon-quote-text">${item.quote}</div>
         <div class="summon-sub">${item.subtitle}</div>
-        <button class="reroll-btn" onclick="summonCategory('${currentCategory}')">✦ Summon Another</button>
+        <button class="reroll-btn" onclick="summonCategory('${currentCategory}')">✦ Another One</button>
       </div>
     `;
   } else {
@@ -785,7 +771,7 @@ function renderSingleResult(item) {
         <div class="summon-type">${item.type}</div>
         <div class="summon-title">${item.title}</div>
         <div class="summon-sub">${item.subtitle}</div>
-        <button class="reroll-btn" onclick="summonCategory('${currentCategory}')">✦ Summon Another</button>
+        <button class="reroll-btn" onclick="summonCategory('${currentCategory}')">✦ Another One</button>
       </div>
     `;
   }
