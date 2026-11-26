@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nocturne Archive — Mood & Media Sanctuary</title>
+<title>Nocturne Oracle — Single Summon Archive</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -129,7 +129,7 @@ nav {
 ══════════════════════════════════════ */
 .header-block {
   text-align: center;
-  margin-bottom: 44px;
+  margin-bottom: 40px;
 }
 .eyebrow {
   font-family: 'Space Mono', monospace;
@@ -243,7 +243,7 @@ nav {
 }
 
 /* ══════════════════════════════════════
-   VIEW 2: CATEGORY SELECTION & RESULTS
+   VIEW 2: CATEGORY SELECTION & SINGLE RESULT
 ══════════════════════════════════════ */
 .top-controls {
   display: flex;
@@ -318,67 +318,125 @@ nav {
 }
 
 /* ══════════════════════════════════════
-   RESULTS LIST (TITLES ONLY)
+   SINGLE SUMMON DISPLAY CARD
 ══════════════════════════════════════ */
 .results-box {
   background: rgba(10, 5, 24, 0.42);
   backdrop-filter: blur(14px);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 28px;
-  min-height: 260px;
+  border-radius: 14px;
+  padding: 36px 28px;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
 }
 
 .results-placeholder {
-  text-align: center;
-  padding: 60px 20px;
   color: var(--muted);
   font-style: italic;
   font-size: 16px;
 }
 
-.title-list {
-  list-style: none;
+.summon-card {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-}
-
-.title-item {
-  padding: 16px 22px;
-  background: rgba(18, 9, 38, 0.38);
-  border: 1px solid rgba(140, 60, 220, 0.18);
-  border-left: 3px solid var(--accent);
-  border-radius: 6px;
-  font-family: 'Cinzel', serif;
-  font-size: 15px;
-  letter-spacing: 0.06em;
-  color: var(--text);
-  display: flex;
   align-items: center;
-  gap: 14px;
-  transition: all 0.25s;
+  max-width: 540px;
+  width: 100%;
+  animation: fadeIn 0.4s ease forwards;
 }
 
-.title-item.is-quote {
+.summon-poster {
+  width: 210px;
+  height: 295px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border2);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7), 0 0 25px rgba(147, 51, 234, 0.3);
+  margin-bottom: 22px;
+  background: rgba(20, 10, 45, 0.6);
+}
+
+.summon-poster.square-art {
+  width: 230px;
+  height: 230px;
+}
+
+.summon-type {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.summon-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(20px, 3vw, 26px);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.35;
+  margin-bottom: 6px;
+}
+
+.summon-sub {
   font-family: 'IM Fell English', Georgia, serif;
   font-style: italic;
-  font-size: 16px;
-  letter-spacing: 0.02em;
-  line-height: 1.6;
-}
-
-.title-item:hover {
-  background: rgba(50, 15, 100, 0.4);
-  border-color: var(--border2);
-  transform: translateX(5px);
-}
-
-.item-index {
-  font-family: 'Space Mono', monospace;
-  font-size: 11px;
+  font-size: 15px;
   color: var(--muted);
-  min-width: 24px;
+  margin-bottom: 24px;
+}
+
+.summon-quote-text {
+  font-family: 'IM Fell English', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(19px, 2.8vw, 24px);
+  line-height: 1.75;
+  color: var(--text);
+  margin-bottom: 14px;
+  padding: 0 10px;
+}
+
+.reroll-btn {
+  background: rgba(147, 51, 234, 0.22);
+  border: 1px solid var(--border2);
+  border-radius: 6px;
+  padding: 11px 24px;
+  color: var(--text);
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.25s;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reroll-btn:hover {
+  background: rgba(168, 85, 247, 0.38);
+  border-color: var(--rose);
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.45);
+  transform: translateY(-2px);
+}
+
+/* Loading Spinner */
+.loader-sigil {
+  font-size: 28px;
+  color: var(--accent);
+  animation: spinSigil 1.6s linear infinite;
+  margin-bottom: 12px;
+}
+@keyframes spinSigil {
+  0% { transform: rotate(0deg) scale(1); opacity: 0.6; }
+  50% { transform: rotate(180deg) scale(1.15); opacity: 1; }
+  100% { transform: rotate(360deg) scale(1); opacity: 0.6; }
 }
 
 /* ══════════════════════════════════════
@@ -400,7 +458,7 @@ footer {
 
 @media (max-width: 600px) {
   .cat-btn { width: 100%; justify-content: center; }
-  .results-box { padding: 18px; }
+  .results-box { padding: 24px 16px; }
 }
 </style>
 </head>
@@ -411,7 +469,7 @@ footer {
 <div class="particles" id="particles"></div>
 
 <nav>
-  <div class="nav-brand" onclick="goHome()">✦ Nocturne Curations</div>
+  <div class="nav-brand" onclick="goHome()">✦ Nocturne Oracle</div>
   <div class="nav-status" id="nav-status">Select Your State</div>
 </nav>
 
@@ -420,7 +478,7 @@ footer {
   <!-- ══ PAGE 1: MOOD SELECTION ══ -->
   <div id="view-moods" class="view active">
     <div class="header-block">
-      <div class="eyebrow">Atmosphere & Resonance</div>
+      <div class="eyebrow">Live Ether Summoning</div>
       <h1 class="main-title">How Does Your<br>Soul Feel Tonight?</h1>
       <div class="divider">
         <span class="div-sym">⟆</span>
@@ -429,7 +487,7 @@ footer {
         <div class="div-line"></div>
         <span class="div-sym">⟇</span>
       </div>
-      <p class="sub-prompt">Choose a mood to unveil curated titles from the archive.</p>
+      <p class="sub-prompt">Choose a mood to summon a single random title from across the web.</p>
     </div>
 
     <div class="mood-grid">
@@ -471,7 +529,7 @@ footer {
     </div>
   </div>
 
-  <!-- ══ PAGE 2: CATEGORY & TITLES ══ -->
+  <!-- ══ PAGE 2: CATEGORY & SINGLE SUMMON ══ -->
   <div id="view-explore" class="view">
     <div class="top-controls">
       <button class="back-btn" onclick="goHome()">← Return to Moods</button>
@@ -479,22 +537,22 @@ footer {
     </div>
 
     <div class="header-block" style="margin-bottom: 30px;">
-      <div class="eyebrow">The Archive Opens</div>
+      <div class="eyebrow">Single Oracle Pull</div>
       <h2 class="main-title" style="font-size: clamp(24px, 4.5vw, 42px);">What Would You Like To Do?</h2>
-      <p class="sub-prompt">Select a medium below to reveal its names.</p>
+      <p class="sub-prompt">Select a medium to summon one random name & image.</p>
     </div>
 
     <div class="category-row">
-      <button class="cat-btn" data-cat="quotes" onclick="selectCategory('quotes')">📜 Quotes</button>
-      <button class="cat-btn" data-cat="songs" onclick="selectCategory('songs')">🎵 Songs</button>
-      <button class="cat-btn" data-cat="animeMovies" onclick="selectCategory('animeMovies')">⛩️ Anime Movies</button>
-      <button class="cat-btn" data-cat="movies" onclick="selectCategory('movies')">🎬 Movies</button>
-      <button class="cat-btn" data-cat="series" onclick="selectCategory('series')">🕯️ Anime & Series</button>
+      <button class="cat-btn" data-cat="quotes" onclick="summonCategory('quotes')">📜 Quote</button>
+      <button class="cat-btn" data-cat="songs" onclick="summonCategory('songs')">🎵 Song</button>
+      <button class="cat-btn" data-cat="animeMovies" onclick="summonCategory('animeMovies')">⛩️ Anime Movie</button>
+      <button class="cat-btn" data-cat="movies" onclick="summonCategory('movies')">🎬 Movie</button>
+      <button class="cat-btn" data-cat="series" onclick="summonCategory('series')">🕯️ Anime Series</button>
     </div>
 
     <div class="results-box" id="results-box">
       <div class="results-placeholder">
-        Choose a category above to summon the list...
+        Choose a medium above to summon one random omen...
       </div>
     </div>
   </div>
@@ -502,7 +560,7 @@ footer {
 </div>
 
 <footer>
-  <div class="footer-copy">✦ Nocturne Archive · Names Only · No Tracking ✦</div>
+  <div class="footer-copy">✦ Nocturne Oracle · Live API Summons · One at a Time ✦</div>
 </footer>
 
 <script>
@@ -518,295 +576,202 @@ for (let i = 0; i < 28; i++) {
   particleContainer.appendChild(p);
 }
 
-// Curated Archive (Titles & Quotes only)
-const ARCHIVE = {
+// Search parameters mapped to each mood for live public APIs
+const MOOD_CONFIG = {
   melancholic: {
     label: "🌧️ Melancholic",
-    quotes: [
-      "“Grief is just love with nowhere left to go.”",
-      "“Some nights are made only for remembering what cannot return.”",
-      "“We were never meant to keep everything we held.”",
-      "“Even the rain sounds tired when it falls on empty streets.”",
-      "“Silence is the loudest answer a departed soul can leave.”"
-    ],
-    songs: [
-      "Glimpse of Us — Joji",
-      "Space Song — Beach House",
-      "The Night We Met — Lord Huron",
-      "Fourth of July — Sufjan Stevens",
-      "Between the Bars — Elliott Smith"
-    ],
-    animeMovies: [
-      "5 Centimeters per Second",
-      "I Want to Eat Your Pancreas",
-      "A Silent Voice",
-      "The Garden of Words",
-      "Grave of the Fireflies"
-    ],
-    movies: [
-      "Manchester by the Sea",
-      "Eternal Sunshine of the Spotless Mind",
-      "Aftersun",
-      "Her",
-      "Blue Valentine"
-    ],
-    series: [
-      "Violet Evergarden",
-      "Your Lie in April",
-      "Anohana: The Flower We Saw That Day",
-      "Normal People",
-      "The Leftovers"
-    ]
+    songTerms: ["sad piano", "melancholy indie", "rain acoustic", "heartbreak ballad", "slowcore"],
+    movieTerms: ["drama romance", "tragedy", "loneliness", "grief", "tearjerker"],
+    animeGenre: "8" // Drama (MyAnimeList Genre ID)
   },
-
   forlorn: {
     label: "🌑 Dark & Forlorn",
-    quotes: [
-      "“Stare long enough into the abyss, and you begin to prefer its company.”",
-      "“Not all who wander in the dark are looking for a light.”",
-      "“In the absence of dawn, shadows learn to wear crowns.”",
-      "“Fear is fleeting; emptiness is patient.”",
-      "“What breaks in the dark rarely asks to be mended.”"
-    ],
-    songs: [
-      "Teardrop — Massive Attack",
-      "Chamber of Reflection — Mac DeMarco",
-      "Apocalypse — Cigarettes After Sex",
-      "Me and the Devil — Soap&Skin",
-      "Exit Music (For a Film) — Radiohead"
-    ],
-    animeMovies: [
-      "Angel's Egg",
-      "Perfect Blue",
-      "Vampire Hunter D: Bloodlust",
-      "Jin-Roh: The Wolf Brigade",
-      "Berserk: The Golden Age Arc III - The Advent"
-    ],
-    movies: [
-      "The Lighthouse",
-      "Blade Runner 2049",
-      "The Crow (1994)",
-      "Donnie Darko",
-      "Nosferatu"
-    ],
-    series: [
-      "Texhnolyze",
-      "Serial Experiments Lain",
-      "Monster",
-      "Dark",
-      "True Detective (Season 1)"
-    ]
+    songTerms: ["dark ambient", "gothic rock", "darkwave", "doom metal", "post punk"],
+    movieTerms: ["gothic horror", "dark thriller", "noir", "psychological", "shadow"],
+    animeGenre: "14,40" // Horror, Psychological
   },
-
   nostalgic: {
     label: "🕯️ Nostalgic",
-    quotes: [
-      "“You never know you are in the golden days until they turn to dust.”",
-      "“Every old song is a doorway back to someone you used to be.”",
-      "“Childhood ends the day summer stops feeling endless.”",
-      "“We outgrow places, yet our ghosts still live inside them.”",
-      "“A photograph is only a fossil of a vanished second.”"
-    ],
-    songs: [
-      "Kids — Current Joys",
-      "1979 — The Smashing Pumpkins",
-      "Ribs — Lorde",
-      "My Kind of Woman — Mac DeMarco",
-      "Sweater Weather — The Neighbourhood"
-    ],
-    animeMovies: [
-      "Spirited Away",
-      "Whisper of the Heart",
-      "Only Yesterday",
-      "The Girl Who Leapt Through Time",
-      "Summer Wars"
-    ],
-    movies: [
-      "Stand by Me",
-      "Dead Poets Society",
-      "The Perks of Being a Wallflower",
-      "Cinema Paradiso",
-      "Midnight in Paris"
-    ],
-    series: [
-      "FLCL (Fooly Cooly)",
-      "Samurai Champloo",
-      "Stranger Things",
-      "Freaks and Geeks",
-      "Erased"
-    ]
+    songTerms: ["nostalgic indie", "retro synthwave", "80s classic", "childhood", "dream pop"],
+    movieTerms: ["coming of age", "nostalgia", "summer youth", "memory", "classic"],
+    animeGenre: "36" // Slice of Life
   },
-
   ethereal: {
     label: "🦋 Ethereal & Dreamy",
-    quotes: [
-      "“Between waking and sleep lies the only kingdom without borders.”",
-      "“She walked as though gravity were merely a polite suggestion.”",
-      "“Some dreams feel more real than the mornings that destroy them.”",
-      "“Stardust does not mourn the sky it fell from.”",
-      "“Wonder is the quietest form of magic.”"
-    ],
-    songs: [
-      "Midnight City — M83",
-      "Genesis — Grimes",
-      "Svefn-g-englar — Sigur Rós",
-      "Resonance — HOME",
-      "Cherry-coloured Funk — Cocteau Twins"
-    ],
-    animeMovies: [
-      "Your Name",
-      "Howl's Moving Castle",
-      "Paprika",
-      "Children of the Sea",
-      "Belle"
-    ],
-    movies: [
-      "Interstellar",
-      "The Fountain",
-      "Pan's Labyrinth",
-      "Arrival",
-      "The Secret Life of Walter Mitty"
-    ],
-    series: [
-      "Mushishi",
-      "Land of the Lustrous",
-      "Frieren: Beyond Journey's End",
-      "Sonny Boy",
-      "The OA"
-    ]
+    songTerms: ["shoegaze", "ambient space", "ethereal", "celestial", "chillwave"],
+    movieTerms: ["fantasy dream", "surreal", "sci fi space", "magical", "odyssey"],
+    animeGenre: "10,37" // Fantasy, Supernatural
   },
-
   defiant: {
     label: "🗡️ Defiant & Fierce",
-    quotes: [
-      "“If fate has already written the ending, tear out the page.”",
-      "“Kneel to nothing that demands your soul as tribute.”",
-      "“A spark in the dark is a declaration of war against the night.”",
-      "“Let them call it madness; history calls it survival.”",
-      "“Even chained, a wolf remembers the taste of freedom.”"
-    ],
-    songs: [
-      "Bury the Light — Casey Edwards",
-      "Warriors — Imagine Dragons",
-      "No Church in the Wild — JAY-Z & Kanye West",
-      "The Rumbling — SiM",
-      "Seven Nation Army — The White Stripes"
-    ],
-    animeMovies: [
-      "Princess Mononoke",
-      "Akira",
-      "Sword of the Stranger",
-      "Redline",
-      "Promare"
-    ],
-    movies: [
-      "Mad Max: Fury Road",
-      "Gladiator",
-      "V for Vendetta",
-      "Dune: Part Two",
-      "John Wick"
-    ],
-    series: [
-      "Attack on Titan",
-      "Berserk (1997)",
-      "Vinland Saga",
-      "Arcane",
-      "Code Geass"
-    ]
+    songTerms: ["epic rock", "metal", "rebellion", "orchestral battle", "hard rock"],
+    movieTerms: ["action rebellion", "revenge", "war", "gladiator", "warrior"],
+    animeGenre: "1" // Action
   },
-
   serene: {
     label: "🌙 Midnight Calm",
-    quotes: [
-      "“Peace begins the moment you stop arguing with the night.”",
-      "“The moon asks nothing of the ocean, yet the tides still answer.”",
-      "“Solitude is only lonely when you forget your own company.”",
-      "“Breathe slowly; even the stars take eons to burn.”",
-      "“Stillness is where the weary mind repairs itself.”"
-    ],
-    songs: [
-      "Clair de Lune — Claude Debussy",
-      "weightless — Marconi Union",
-      "Sunset Lover — Petit Biscuit",
-      "Nuvole Bianche — Ludovico Einaudi",
-      "Holocene — Bon Iver"
-    ],
-    animeMovies: [
-      "My Neighbor Totoro",
-      "Kiki's Delivery Service",
-      "A Whisker Away",
-      "The Tale of the Princess Kaguya",
-      "Words Bubble Up Like Soda Pop"
-    ],
-    movies: [
-      "Lost in Translation",
-      "Paterson",
-      "Perfect Days",
-      "The Secret World of Arrietty",
-      "Columbus"
-    ],
-    series: [
-      "Laid-Back Camp (Yuru Camp)",
-      "Natsume's Book of Friends",
-      "Midnight Diner: Tokyo Stories",
-      "Barakamon",
-      "March Comes in Like a Lion"
-    ]
+    songTerms: ["lofi sleep", "classical piano", "peaceful acoustic", "meditation", "nocturne"],
+    movieTerms: ["peaceful", "nature", "quiet", "journey", "zen"],
+    animeGenre: "36,10" // Slice of Life, Fantasy
   }
 };
 
 let currentMood = null;
+let currentCategory = null;
+
+function pickRandom(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
 
 function selectMood(moodKey) {
   currentMood = moodKey;
-  const moodData = ARCHIVE[moodKey];
+  currentCategory = null;
+  const cfg = MOOD_CONFIG[moodKey];
 
-  document.getElementById('selected-mood-badge').textContent = moodData.label;
-  document.getElementById('nav-status').textContent = moodData.label;
+  document.getElementById('selected-mood-badge').textContent = cfg.label;
+  document.getElementById('nav-status').textContent = cfg.label;
 
-  // Reset active category buttons & results box
   document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
   document.getElementById('results-box').innerHTML = `
     <div class="results-placeholder">
-      Choose a category above to summon the list...
+      Choose a medium above to summon one random omen...
     </div>
   `;
 
-  // Switch view
   document.getElementById('view-moods').classList.remove('active');
   document.getElementById('view-explore').classList.add('active');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-function selectCategory(catKey) {
-  if (!currentMood) return;
-
-  // Update active button styling
-  document.querySelectorAll('.cat-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.cat === catKey);
-  });
-
-  const items = ARCHIVE[currentMood][catKey] || [];
-  const isQuote = catKey === 'quotes';
-
-  const listHTML = items.map((item, idx) => `
-    <li class="title-item ${isQuote ? 'is-quote' : ''}">
-      <span class="item-index">0${idx + 1}</span>
-      <span>${item}</span>
-    </li>
-  `).join('');
-
-  document.getElementById('results-box').innerHTML = `
-    <ul class="title-list">${listHTML}</ul>
-  `;
-}
-
 function goHome() {
   currentMood = null;
+  currentCategory = null;
   document.getElementById('nav-status').textContent = 'Select Your State';
   document.getElementById('view-explore').classList.remove('active');
   document.getElementById('view-moods').classList.add('active');
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+async function summonCategory(catKey) {
+  if (!currentMood) return;
+  currentCategory = catKey;
+
+  document.querySelectorAll('.cat-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.cat === catKey);
+  });
+
+  const box = document.getElementById('results-box');
+  box.innerHTML = `
+    <div class="loader-sigil">✦</div>
+    <div class="results-placeholder">Reaching into the ether...</div>
+  `;
+
+  const cfg = MOOD_CONFIG[currentMood];
+
+  try {
+    if (catKey === 'quotes') {
+      // Fetches a random quote from DummyJSON's live database
+      const randomId = Math.floor(Math.random() * 1400) + 1;
+      const res = await fetch(`https://dummyjson.com/quotes/${randomId}`);
+      const data = await res.json();
+
+      renderSingleResult({
+        type: "Random Quote",
+        isQuote: true,
+        quote: `“${data.quote}”`,
+        subtitle: `— ${data.author}`
+      });
+
+    } else if (catKey === 'songs') {
+      // Fetches random song + high-res cover art from iTunes Search API
+      const term = encodeURIComponent(pickRandom(cfg.songTerms));
+      const res = await fetch(`https://itunes.apple.com/search?term=${term}&media=music&entity=song&limit=35`);
+      const data = await res.json();
+      const track = pickRandom(data.results);
+
+      // Upgrade 100x100 thumbnail to crisp 600x600 cover art
+      const highResArt = track.artworkUrl100.replace('100x100bb', '600x600bb');
+
+      renderSingleResult({
+        type: "Song Summon",
+        image: highResArt,
+        isSquare: true,
+        title: track.trackName,
+        subtitle: track.artistName
+      });
+
+    } else if (catKey === 'movies') {
+      // Fetches random movie + poster from iTunes Movie API
+      const term = encodeURIComponent(pickRandom(cfg.movieTerms));
+      const res = await fetch(`https://itunes.apple.com/search?term=${term}&media=movie&limit=35`);
+      const data = await res.json();
+      const movie = pickRandom(data.results);
+
+      const highResPoster = movie.artworkUrl100.replace('100x100bb', '600x600bb');
+      const year = movie.releaseDate ? movie.releaseDate.slice(0, 4) : '';
+
+      renderSingleResult({
+        type: "Movie Summon",
+        image: highResPoster,
+        isSquare: false,
+        title: movie.trackName,
+        subtitle: year ? `Released ${year}` : 'Feature Film'
+      });
+
+    } else if (catKey === 'animeMovies' || catKey === 'series') {
+      // Fetches random Anime Movie or TV Series + official poster from Jikan (MyAnimeList)
+      const animeType = catKey === 'animeMovies' ? 'movie' : 'tv';
+      const randomPage = Math.floor(Math.random() * 4) + 1;
+      const res = await fetch(`https://api.jikan.moe/v4/anime?genres=${cfg.animeGenre}&type=${animeType}&order_by=popularity&page=${randomPage}&limit=25`);
+      const data = await res.json();
+      const anime = pickRandom(data.data);
+
+      const posterUrl = anime.images?.jpg?.large_image_url || anime.images?.jpg?.image_url;
+      const displayTitle = anime.title_english || anime.title;
+
+      renderSingleResult({
+        type: catKey === 'animeMovies' ? "Anime Movie Summon" : "Anime Series Summon",
+        image: posterUrl,
+        isSquare: false,
+        title: displayTitle,
+        subtitle: anime.year ? `${anime.year}` : (anime.status || '')
+      });
+    }
+
+  } catch (err) {
+    box.innerHTML = `
+      <div class="results-placeholder" style="color:var(--rose);">
+        The ether flickered and lost connection. Try summoning again.
+      </div>
+      <br>
+      <button class="reroll-btn" onclick="summonCategory('${catKey}')">✦ Summon Again</button>
+    `;
+  }
+}
+
+function renderSingleResult(item) {
+  const box = document.getElementById('results-box');
+
+  if (item.isQuote) {
+    box.innerHTML = `
+      <div class="summon-card">
+        <div class="summon-type">${item.type}</div>
+        <div class="summon-quote-text">${item.quote}</div>
+        <div class="summon-sub">${item.subtitle}</div>
+        <button class="reroll-btn" onclick="summonCategory('${currentCategory}')">✦ Summon Another</button>
+      </div>
+    `;
+  } else {
+    box.innerHTML = `
+      <div class="summon-card">
+        <img class="summon-poster ${item.isSquare ? 'square-art' : ''}" src="${item.image}" alt="${item.title}">
+        <div class="summon-type">${item.type}</div>
+        <div class="summon-title">${item.title}</div>
+        <div class="summon-sub">${item.subtitle}</div>
+        <button class="reroll-btn" onclick="summonCategory('${currentCategory}')">✦ Summon Another</button>
+      </div>
+    `;
+  }
 }
 </script>
 </body>
